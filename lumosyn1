@@ -1,0 +1,206 @@
+# Lumosyn Backbone App
+
+The **central operating system** for Lumosyn, a solar hardware brand. Manages sales, finances, inventory, and customer relationships in one place.
+
+## 🏗️ Architecture
+
+This is a **monorepo** with the following packages:
+
+- **`packages/api`** - Fastify API server with TypeScript
+- **`packages/web`** - Next.js 15 frontend with App Router  
+- **`packages/shared`** - Shared types, utilities, and database logic
+- **`packages/api-schema`** - API contract schemas using TypeBox
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+
+- PostgreSQL 15+
+- pnpm (recommended) or npm
+
+### 1. Clone and Install
+
+```bash
+git clone <repository-url>
+cd lumosyn-backbone
+npm install
+```
+
+### 2. Database Setup
+
+Start PostgreSQL with Docker:
+
+```bash
+docker-compose up -d postgres
+```
+
+Or use your local PostgreSQL instance and create the database:
+
+```sql
+CREATE DATABASE lumosyn_backbone;
+```
+
+### 3. Environment Variables
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Update `.env.local` with your database connection:
+
+```bash
+DATABASE_URL=postgresql://lumosyn:lumosyn_dev_password@localhost:5432/lumosyn_backbone
+```
+
+### 4. Run Migrations
+
+```bash
+# Connect to your database and run the migration SQL
+psql $DATABASE_URL -f packages/api/migrations/001_initial_schema.sql
+```
+
+### 5. Start Development
+
+```bash
+# Start both API and web app
+npm run dev
+
+# Or start individually
+npm run dev --workspace=@lumosyn/api
+npm run dev --workspace=@lumosyn/web
+```
+
+The app will be available at:
+- **Frontend**: http://localhost:3000
+- **API**: http://localhost:3001
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+npm test
+
+# Run tests for specific package
+npm test --workspace=@lumosyn/shared
+
+# Run with coverage
+npm test -- --coverage
+```
+
+## 📁 Project Structure
+
+```
+lumosyn-backbone/
+├── packages/
+│   ├── api/                 # Fastify API server
+│   │   ├── src/
+│   │   │   ├── routes/      # API route handlers
+│   │   │   ├── services/    # Business logic
+│   │   │   └── server.ts    # Server setup
+│   │   ├── test/            # Integration tests
+│   │   └── migrations/      # Database migrations
+│   │
+│   ├── web/                 # Next.js frontend
+│   │   ├── app/             # App Router pages
+│   │   ├── components/      # React components
+│   │   └── public/          # Static assets
+│   │
+│   ├── shared/              # Shared code
+│   │   ├── src/
+│   │   │   ├── types/       # TypeScript types
+│   │   │   ├── db/          # Database types & client
+│   │   │   └── utils/       # Utility functions
+│   │
+│   └── api-schema/          # API contracts
+│       └── src/             # TypeBox schemas
+│
+├── docker-compose.yml       # Development services
+├── turbo.json              # Monorepo task runner
+└── package.json            # Root package.json
+```
+
+## 🎯 Features
+
+### ✅ Phase 1 - MVP (Current)
+
+- [x] **Dashboard** - Business health overview with cash flow metrics
+- [x] **Database Schema** - Complete data model for all entities
+- [x] **API Foundation** - Fastify server with TypeScript & validation
+- [x] **Frontend Foundation** - Next.js with Tailwind CSS
+- [x] **Testing Setup** - Unit & integration tests with Vitest
+
+### 🚧 Phase 2 - Core Business Features
+
+- [ ] **Finance & Allocations** - Auto-split income into buckets (10% Marketing, 10% Profit, 20% Reserves, etc.)
+- [ ] **Pricing Calculator** - Calculate optimal pricing based on COGS and margins
+- [ ] **CRM** - Manage leads from Facebook, WhatsApp, calls with Hot/Warm/Cold status
+- [ ] **Invoicing** - Create proforma invoices, purchase orders, estimates
+- [ ] **Inventory Tracker** - Track 280Ah LiFePO₄ batteries and 5kW inverters
+
+### 🔮 Phase 3 - Advanced Features
+
+- [ ] **Business Communication** - Email integration, VoIP, AI assistant
+- [ ] **Analytics** - Sales trends, inventory health, forecasting
+- [ ] **Automation** - Follow-up reminders, reorder alerts
+- [ ] **Reporting** - Monthly allocation sheets, financial reports
+
+## 🎨 Brand Colors
+
+- **Deep Jungle Green**: `#07553B` (Primary)
+- **Light Olive Green**: `#CED46A` (Accent)
+
+## 🏢 Business Context
+
+Lumosyn specializes in:
+- **280Ah LiFePO₄ batteries** - High-capacity solar storage
+- **5kW hybrid inverters** - Solar power conversion systems
+- **Accessories** - BMS, cables, monitoring systems
+
+Target markets: Caribbean solar installations, off-grid systems, backup power solutions.
+
+## 📋 Development Guidelines
+
+This project follows strict **best practices** defined in `CLAUDE.md`:
+
+- **TDD**: Write tests first, then implement
+- **Strong typing**: Use branded types for IDs, explicit error handling  
+- **Simple functions**: Prefer pure, testable functions over classes
+- **Database**: Use Kysely for type-safe SQL queries
+- **Validation**: TypeBox schemas for API contracts
+- **Formatting**: Prettier + ESLint enforced by CI
+
+## 🚀 Deployment
+
+### Production Checklist
+
+- [ ] Set production environment variables
+- [ ] Run database migrations
+- [ ] Build all packages: `npm run build`
+- [ ] Run tests: `npm test`
+- [ ] Deploy API server and web frontend
+
+### Environment Variables (Production)
+
+```bash
+NODE_ENV=production
+DATABASE_URL=postgresql://user:pass@prod-db:5432/lumosyn_backbone
+API_URL=https://api.lumosyn.com
+```
+
+## 🤝 Contributing
+
+1. Follow the coding standards in `CLAUDE.md`
+2. Write tests for all new features
+3. Use conventional commits: `feat:`, `fix:`, `refactor:`
+4. Run `npm run format && npm run lint` before committing
+
+## 📞 Support
+
+For internal Lumosyn team support, contact the development team.
+
+---
+
+**Built with ❤️ for Lumosyn Solar Hardware**
